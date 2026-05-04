@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../../assets/css/welcome.css">
+    <script src="D:\XAMPP\htdocs\Praktikum-7\assets\js\time.js"></script>
     <title>Welcome Page</title>
 </head>
 
@@ -18,7 +19,10 @@
     ?>
     <div class="container">
         <div class="header-section">
-            <h1>Selamat datang, <?php echo htmlspecialchars($_SESSION["username"]); ?>!</h1>
+            <h1 id="greeting">
+                <?php echo htmlspecialchars($_SESSION["username"]) . "!"; ?>
+            </h1>
+            <p id="current-time"></p>
         </div>
 
         <div class="profile-section">
@@ -120,6 +124,37 @@
                 deleteAccountModal.style.display = "none";
             }
         }
+
+        const currTime = () => {
+        const time = new Date();
+        const hours = time.getHours();
+        const minutes = time.getMinutes();
+        const seconds = time.getSeconds();
+
+        document.getElementById("current-time").textContent = `${hours}:${minutes}:${seconds}`;
+        }
+        setInterval(currTime, 1000);
+        currTime();
+
+        const greetTime = () => {
+            const time = new Date();
+            const hours = time.getHours();
+            const minutes = time.getMinutes();
+            let greeting;
+
+            if (hours < 11) {
+                greeting = "Selamat Pagi"
+            } else if (hours >=  11 && hours < 14) {
+                greetingd ="Selamat Siang"
+            } else if (hours >= 14 && hours < 18) { 
+                greeting = "Selamat Sore"
+            } else {
+                greeting = "Selamat Malam"
+            }
+
+            document.getElementById("greeting").textContent = greeting;
+        };
+        greetTime();
     </script>
 </body>
 
